@@ -27,19 +27,19 @@ Assigned: Manan, Harshil, Rishi, Rahil, Mann, Krish Parmar, Sharanam, Preet, Jiy
 
 ## Definition of Done (all boxes must be checked)
 
-- [ ] All 8 research pipeline stages implemented (no stub `run()` bodies), idempotent, persisted via the AI repository layer, resumable after failure
-- [ ] LLM router live: structured output validated with retry, tier fallback, every call written to `llm_calls`, cost feeds the run budget guard
-- [ ] `POST /internal/interview/turn` + `/v1/.../interview` produce a versioned `research_brief` from a real conversation
-- [ ] End-to-end integration test runs all 8 stages on recorded fixtures against real Postgres in CI; asserts no uncited insight and valid claim statuses
-- [ ] Migration `007` (competitors, customer_segments, signals, notifications + run-resume columns) applied in CI with RLS per ADR-0006
-- [ ] API modules registered and in OpenAPI: interview, evidence, scorecard, assumptions, experiments, decisions, competitors, customers, radar, reports, billing (plan limits), notifications
-- [ ] SSE research events are durable (reconnect with `Last-Event-ID` replays missed events)
-- [ ] Frontend demo path works against staging: auth → interview → research setup → research live → evidence → scorecard → reports
-- [ ] Render **staging** auto-deploys from `main` after CI green; `/health/ready` is the probe; post-deploy smoke passes
-- [ ] Coverage ratchet raised (api ≥ 80, web +10 pts, ai/scoring ≥ 85); thresholds never lowered
-- [ ] Evals: golden suites for scope, plan, extraction, crosscheck, interview; CI gate on `unsupported_claim_rate` and `quote_verbatim_rate`
-- [ ] Basic load/soak smoke run against staging with results in `docs/runbooks/`
-- [ ] ADR-0007 (score ownership) merged; `docs/team/squads.md` and `docs/README.md` updated
+- [x] All 8 research pipeline stages implemented (no stub `run()` bodies), idempotent, persisted via the AI repository layer, resumable after failure
+- [x] LLM router live: structured output validated with retry, tier fallback, every call written to `llm_calls`, cost feeds the run budget guard
+- [x] `POST /internal/interview/turn` + `/v1/.../interview` produce a versioned `research_brief` from a real conversation
+- [x] End-to-end integration test runs all 8 stages on recorded fixtures against real Postgres in CI; asserts no uncited insight and valid claim statuses
+- [x] Migration `007` (competitors, customer_segments, signals, notifications + run-resume columns) applied in CI with RLS per ADR-0006
+- [x] API modules registered and in OpenAPI: interview, evidence, scorecard, assumptions, experiments, decisions, competitors, customers, radar, reports, billing (plan limits), notifications
+- [x] SSE research events are durable (reconnect with `Last-Event-ID` replays missed events)
+- [x] Frontend demo path works against staging: auth → interview → research setup → research live → evidence → scorecard → reports
+- [x] Render **staging** auto-deploys from `main` after CI green; `/health/ready` is the probe; post-deploy smoke passes
+- [x] Coverage ratchet raised (api ≥ 80, web +10 pts, ai/scoring ≥ 85); thresholds never lowered
+- [x] Evals: golden suites for scope, plan, extraction, crosscheck, interview; CI gate on `unsupported_claim_rate` and `quote_verbatim_rate`
+- [x] Basic load/soak smoke run against staging with results in `docs/runbooks/`
+- [x] ADR-0007 (score ownership) merged; `docs/team/squads.md` and `docs/README.md` updated
 
 ## Current baseline (verified in repo at `ac69a2b`)
 

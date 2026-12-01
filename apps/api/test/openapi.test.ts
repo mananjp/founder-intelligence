@@ -33,6 +33,74 @@ const expectedRoutes = [
   ["post", "/v1/workspaces/{workspaceId}/ideas/{ideaId}/interview/finalize"],
   ["get", "/v1/workspaces/{workspaceId}/ideas/{ideaId}/interview/brief"],
   ["get", "/v1/workspaces/{workspaceId}/billing/usage"],
+  ["get", "/v1/workspaces/{workspaceId}/ideas/{ideaId}/competitors"],
+  [
+    "get",
+    "/v1/workspaces/{workspaceId}/ideas/{ideaId}/competitors/{competitorId}",
+  ],
+  ["get", "/v1/workspaces/{workspaceId}/ideas/{ideaId}/customers"],
+  [
+    "get",
+    "/v1/workspaces/{workspaceId}/ideas/{ideaId}/customers/{segmentId}",
+  ],
+  ["get", "/v1/workspaces/{workspaceId}/ideas/{ideaId}/signals"],
+  ["get", "/v1/workspaces/{workspaceId}/ideas/{ideaId}/signals/{signalId}"],
+  ["get", "/v1/workspaces/{workspaceId}/ideas/{ideaId}/reports"],
+  ["post", "/v1/workspaces/{workspaceId}/ideas/{ideaId}/reports"],
+  ["get", "/v1/workspaces/{workspaceId}/ideas/{ideaId}/reports/{reportId}"],
+  ["get", "/v1/workspaces/{workspaceId}/ideas/{ideaId}/reports/{reportId}/pdf"],
+  [
+    "get",
+    "/v1/workspaces/{workspaceId}/ideas/{ideaId}/evidence/claims",
+  ],
+  [
+    "get",
+    "/v1/workspaces/{workspaceId}/ideas/{ideaId}/evidence/claims/{claimId}",
+  ],
+  [
+    "get",
+    "/v1/workspaces/{workspaceId}/ideas/{ideaId}/evidence/sources",
+  ],
+  ["get", "/v1/workspaces/{workspaceId}/ideas/{ideaId}/scorecard"],
+  ["post", "/v1/workspaces/{workspaceId}/ideas/{ideaId}/scorecard/compute"],
+  ["get", "/v1/workspaces/{workspaceId}/ideas/{ideaId}/overview"],
+  ["get", "/v1/workspaces/{workspaceId}/ideas/{ideaId}/assumptions"],
+  ["post", "/v1/workspaces/{workspaceId}/ideas/{ideaId}/assumptions"],
+  [
+    "patch",
+    "/v1/workspaces/{workspaceId}/ideas/{ideaId}/assumptions/{assumptionId}",
+  ],
+  ["get", "/v1/workspaces/{workspaceId}/ideas/{ideaId}/experiments"],
+  ["post", "/v1/workspaces/{workspaceId}/ideas/{ideaId}/experiments"],
+  [
+    "patch",
+    "/v1/workspaces/{workspaceId}/ideas/{ideaId}/experiments/{experimentId}",
+  ],
+  ["get", "/v1/workspaces/{workspaceId}/ideas/{ideaId}/decisions"],
+  ["post", "/v1/workspaces/{workspaceId}/ideas/{ideaId}/decisions"],
+  [
+    "get",
+    "/v1/workspaces/{workspaceId}/ideas/{ideaId}/radar/watch-items",
+  ],
+  [
+    "post",
+    "/v1/workspaces/{workspaceId}/ideas/{ideaId}/radar/watch-items",
+  ],
+  [
+    "delete",
+    "/v1/workspaces/{workspaceId}/ideas/{ideaId}/radar/watch-items/{watchItemId}",
+  ],
+  ["get", "/v1/workspaces/{workspaceId}/ideas/{ideaId}/radar/alerts"],
+  [
+    "post",
+    "/v1/workspaces/{workspaceId}/ideas/{ideaId}/radar/alerts/{alertId}/read",
+  ],
+  ["get", "/v1/workspaces/{workspaceId}/notifications"],
+  ["post", "/v1/workspaces/{workspaceId}/notifications/read-all"],
+  [
+    "post",
+    "/v1/workspaces/{workspaceId}/notifications/{notificationId}/read",
+  ],
 ] as const;
 const protectedRoutes = expectedRoutes.filter(([, path]) =>
   path.startsWith("/v1/"),
@@ -107,6 +175,14 @@ describe("OpenAPI document", () => {
     ).toMatchObject({
       $ref: "#/components/schemas/FinalizeInterviewBriefBody",
     });
+    expect(
+      requestBodySchema(
+        "post",
+        "/v1/workspaces/{workspaceId}/ideas/{ideaId}/reports",
+      ),
+    ).toMatchObject({
+      $ref: "#/components/schemas/CreateReportBody",
+    });
   });
 
   it("includes schemas and media types for successful responses", () => {
@@ -138,6 +214,35 @@ describe("OpenAPI document", () => {
       [
         "get",
         "/v1/workspaces/{workspaceId}/ideas/{ideaId}/interview/brief",
+        "200",
+      ],
+      [
+        "get",
+        "/v1/workspaces/{workspaceId}/ideas/{ideaId}/competitors",
+        "200",
+      ],
+      [
+        "get",
+        "/v1/workspaces/{workspaceId}/ideas/{ideaId}/competitors/{competitorId}",
+        "200",
+      ],
+      ["get", "/v1/workspaces/{workspaceId}/ideas/{ideaId}/customers", "200"],
+      [
+        "get",
+        "/v1/workspaces/{workspaceId}/ideas/{ideaId}/customers/{segmentId}",
+        "200",
+      ],
+      ["get", "/v1/workspaces/{workspaceId}/ideas/{ideaId}/signals", "200"],
+      [
+        "get",
+        "/v1/workspaces/{workspaceId}/ideas/{ideaId}/signals/{signalId}",
+        "200",
+      ],
+      ["get", "/v1/workspaces/{workspaceId}/ideas/{ideaId}/reports", "200"],
+      ["post", "/v1/workspaces/{workspaceId}/ideas/{ideaId}/reports", "201"],
+      [
+        "get",
+        "/v1/workspaces/{workspaceId}/ideas/{ideaId}/reports/{reportId}",
         "200",
       ],
     ] as const;
