@@ -18,6 +18,9 @@ import { ideasRouter } from "./modules/ideas/ideas.routes.js";
 import { researchRouter } from "./modules/research/research.routes.js";
 import { interviewRouter } from "./modules/interview/interview.routes.js";
 import { billingRouter } from "./modules/billing/billing.routes.js";
+import { competitorsRouter } from "./modules/competitors/competitors.routes.js";
+import { customersRouter } from "./modules/customers/customers.routes.js";
+import { signalsRouter } from "./modules/signals/signals.routes.js";
 import { docsRouter } from "./openapi/docs.js";
 
 export function buildApp() {
@@ -53,7 +56,10 @@ export function buildApp() {
     req.url = "/usage";
     billingRouter(req, res, next);
   });
-  // TODO(modules): evidence, competitors, customers, scorecard, assumptions,
+  v1.use("/workspaces/:workspaceId/ideas/:ideaId/competitors", competitorsRouter);
+  v1.use("/workspaces/:workspaceId/ideas/:ideaId/customers", customersRouter);
+  v1.use("/workspaces/:workspaceId/ideas/:ideaId/signals", signalsRouter);
+  // TODO(modules): evidence, scorecard, assumptions,
   // experiments, decisions, copilot, radar, reports, billing, notifications
   app.use("/v1", v1);
 
