@@ -21,6 +21,7 @@ import { billingRouter } from "./modules/billing/billing.routes.js";
 import { competitorsRouter } from "./modules/competitors/competitors.routes.js";
 import { customersRouter } from "./modules/customers/customers.routes.js";
 import { signalsRouter } from "./modules/signals/signals.routes.js";
+import { reportsRouter } from "./modules/reports/reports.routes.js";
 import { docsRouter } from "./openapi/docs.js";
 
 export function buildApp() {
@@ -29,7 +30,13 @@ export function buildApp() {
   app.use(requestId);
   app.use(pinoHttp({ logger }));
   app.use(helmet());
-  app.use(cors({ origin: env.WEB_ORIGIN, credentials: true }));
+  app.use(
+    cors({
+      origin: env.WEB_ORIGIN,
+      credentials: true,
+      exposedHeaders: ["Content-Disposition"],
+    }),
+  );
   app.use(express.json({ limit: "2mb" }));
 
   // 1. Health endpoints (bypass rate limiting entirely)
@@ -59,8 +66,9 @@ export function buildApp() {
   v1.use("/workspaces/:workspaceId/ideas/:ideaId/competitors", competitorsRouter);
   v1.use("/workspaces/:workspaceId/ideas/:ideaId/customers", customersRouter);
   v1.use("/workspaces/:workspaceId/ideas/:ideaId/signals", signalsRouter);
+  v1.use("/workspaces/:workspaceId/ideas/:ideaId/reports", reportsRouter);
   // TODO(modules): evidence, scorecard, assumptions,
-  // experiments, decisions, copilot, radar, reports, billing, notifications
+  // experiments, decisions, copilot, radar, notifications
   app.use("/v1", v1);
 
   app.use(errorHandler);

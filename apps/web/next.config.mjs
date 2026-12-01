@@ -8,6 +8,7 @@ const nextConfig = {
       ...config.resolve.extensionAlias,
       ".js": [".ts", ".tsx", ".js"],
       ".jsx": [".tsx", ".jsx"],
+      ".mjs": [".mts", ".mjs"],
     };
     return config;
   },

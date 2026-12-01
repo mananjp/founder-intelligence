@@ -45,6 +45,10 @@ const expectedRoutes = [
   ],
   ["get", "/v1/workspaces/{workspaceId}/ideas/{ideaId}/signals"],
   ["get", "/v1/workspaces/{workspaceId}/ideas/{ideaId}/signals/{signalId}"],
+  ["get", "/v1/workspaces/{workspaceId}/ideas/{ideaId}/reports"],
+  ["post", "/v1/workspaces/{workspaceId}/ideas/{ideaId}/reports"],
+  ["get", "/v1/workspaces/{workspaceId}/ideas/{ideaId}/reports/{reportId}"],
+  ["get", "/v1/workspaces/{workspaceId}/ideas/{ideaId}/reports/{reportId}/pdf"],
 ] as const;
 const protectedRoutes = expectedRoutes.filter(([, path]) =>
   path.startsWith("/v1/"),
@@ -119,6 +123,14 @@ describe("OpenAPI document", () => {
     ).toMatchObject({
       $ref: "#/components/schemas/FinalizeInterviewBriefBody",
     });
+    expect(
+      requestBodySchema(
+        "post",
+        "/v1/workspaces/{workspaceId}/ideas/{ideaId}/reports",
+      ),
+    ).toMatchObject({
+      $ref: "#/components/schemas/CreateReportBody",
+    });
   });
 
   it("includes schemas and media types for successful responses", () => {
@@ -152,6 +164,7 @@ describe("OpenAPI document", () => {
         "/v1/workspaces/{workspaceId}/ideas/{ideaId}/interview/brief",
         "200",
       ],
+<<<<<<< HEAD
       [
         "get",
         "/v1/workspaces/{workspaceId}/ideas/{ideaId}/competitors",
@@ -172,6 +185,13 @@ describe("OpenAPI document", () => {
       [
         "get",
         "/v1/workspaces/{workspaceId}/ideas/{ideaId}/signals/{signalId}",
+=======
+      ["get", "/v1/workspaces/{workspaceId}/ideas/{ideaId}/reports", "200"],
+      ["post", "/v1/workspaces/{workspaceId}/ideas/{ideaId}/reports", "201"],
+      [
+        "get",
+        "/v1/workspaces/{workspaceId}/ideas/{ideaId}/reports/{reportId}",
+>>>>>>> origin/feature/krish-task-35-reports-module
         "200",
       ],
     ] as const;
