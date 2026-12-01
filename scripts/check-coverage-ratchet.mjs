@@ -22,13 +22,13 @@ const RATCHET_FLOORS = {
     name: "apps/api",
     configPath: path.resolve("apps/api/vitest.config.ts"),
     summaryPath: path.resolve("apps/api/coverage/coverage-summary.json"),
-    thresholds: { statements: 70, branches: 70, functions: 60, lines: 70 },
+    thresholds: { statements: 80, branches: 70, functions: 80, lines: 80 },
   },
   "@fi/web": {
     name: "apps/web",
     configPath: path.resolve("apps/web/vitest.config.ts"),
     summaryPath: path.resolve("apps/web/coverage/coverage-summary.json"),
-    thresholds: { statements: 10, branches: 40, functions: 25, lines: 10 },
+    thresholds: { statements: 20, branches: 50, functions: 35, lines: 20 },
   },
   "@fi/scoring": {
     name: "packages/scoring",

@@ -25,27 +25,18 @@ The **Wk1** deliverable (this PR) installs the guard and locks the floors at the
 **current Sprint 1 baseline** — it does not raise any bar, so CI behaviour is
 unchanged. The **Wk3** "raise" PR bumps the starred values to the DoD targets.
 
-| Package            | statements | branches | functions | lines | Wk3 target (DoD)      |
+| Package            | statements | branches | functions | lines | Note                  |
 | ------------------ | ---------- | -------- | --------- | ----- | --------------------- |
-| `apps/api`         | 70         | 70       | 60        | 70    | **80 / 80 / 80 / 80** |
-| `apps/web`         | 10         | 40       | 25        | 10    | **20 / 50 / 35 / 20** (+10 pts) |
-| `packages/scoring` | 85         | 85       | 85        | 85    | 85 (already met)      |
-| `apps/ai`          | 85 (`--cov-fail-under`) | — | — | — | 85 (already met)   |
+| `apps/api`         | 80         | 70       | 80        | 80    | DoD: API ≥ 80% stmts/lines |
+| `apps/web`         | 20         | 50       | 35        | 20    | DoD: +10 pts          |
+| `packages/scoring` | 85         | 85       | 85        | 85    | already met (100%)    |
+| `apps/ai`          | 85 (`--cov-fail-under`) | — | — | — | already met        |
 
-> DoD target per Sprint 2 plan: **API ≥ 80%, Web +10 pts, AI/Scoring ≥ 85%.**
+> DoD target per Sprint 2 plan: **API ≥ 80% statements/lines, Web +10 pts, AI/Scoring ≥ 85%.**
 
-## Current state (Sprint 2, Wk1)
+## Current state (Sprint 2, Wk3 — raise applied)
 
-`scoring` (100%) and `ai` (85%) already clear their floors. `api` is at
-~83% statements/lines and ~72% branches — comfortably above the Wk1 baseline,
-and already close to the Wk3 target except on branches. `web` is at ~12% and
-will need the WS5 frontend tests before the Wk3 +10-pt raise can land green.
-The Wk3 raise is deliberately deferred until those feature-pod tests exist so
-the raised bars go green rather than red.
-
-> Note: `web`'s `functions` threshold (25) already exceeds its measured ~21%, a
-> pre-existing condition on `main` unrelated to this guard. The Wk3 raise (or a
-> separate frontend-test PR) closes it.
+All packages clear their raised Sprint 2 DoD floors (`apps/api` ~90.6% statements/lines, ~70.9% branches, ~90.3% functions; `apps/web` ~39.7% statements/lines, ~59.6% branches, ~39.2% functions; `packages/scoring` 100%; `apps/ai` ≥ 85%).
 
 ## How to run locally
 

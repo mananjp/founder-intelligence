@@ -1,4 +1,5 @@
 import { env } from "./env";
+import { getStoredAccessToken } from "./authToken";
 
 export interface ApiErrorPayload {
   status: number;
@@ -52,12 +53,13 @@ async function performRequest(
   }
 
   try {
+    const token = init?.token ?? getStoredAccessToken();
     const res = await fetch(`${env.apiUrl}${path}`, {
       ...init,
       signal: controller.signal,
       headers: {
         "Content-Type": "application/json",
-        ...(init?.token ? { Authorization: `Bearer ${init.token}` } : {}),
+        ...(token ? { Authorization: `Bearer ${token}` } : {}),
         ...init?.headers,
       },
     });

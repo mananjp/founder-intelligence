@@ -49,6 +49,58 @@ const expectedRoutes = [
   ["post", "/v1/workspaces/{workspaceId}/ideas/{ideaId}/reports"],
   ["get", "/v1/workspaces/{workspaceId}/ideas/{ideaId}/reports/{reportId}"],
   ["get", "/v1/workspaces/{workspaceId}/ideas/{ideaId}/reports/{reportId}/pdf"],
+  [
+    "get",
+    "/v1/workspaces/{workspaceId}/ideas/{ideaId}/evidence/claims",
+  ],
+  [
+    "get",
+    "/v1/workspaces/{workspaceId}/ideas/{ideaId}/evidence/claims/{claimId}",
+  ],
+  [
+    "get",
+    "/v1/workspaces/{workspaceId}/ideas/{ideaId}/evidence/sources",
+  ],
+  ["get", "/v1/workspaces/{workspaceId}/ideas/{ideaId}/scorecard"],
+  ["post", "/v1/workspaces/{workspaceId}/ideas/{ideaId}/scorecard/compute"],
+  ["get", "/v1/workspaces/{workspaceId}/ideas/{ideaId}/overview"],
+  ["get", "/v1/workspaces/{workspaceId}/ideas/{ideaId}/assumptions"],
+  ["post", "/v1/workspaces/{workspaceId}/ideas/{ideaId}/assumptions"],
+  [
+    "patch",
+    "/v1/workspaces/{workspaceId}/ideas/{ideaId}/assumptions/{assumptionId}",
+  ],
+  ["get", "/v1/workspaces/{workspaceId}/ideas/{ideaId}/experiments"],
+  ["post", "/v1/workspaces/{workspaceId}/ideas/{ideaId}/experiments"],
+  [
+    "patch",
+    "/v1/workspaces/{workspaceId}/ideas/{ideaId}/experiments/{experimentId}",
+  ],
+  ["get", "/v1/workspaces/{workspaceId}/ideas/{ideaId}/decisions"],
+  ["post", "/v1/workspaces/{workspaceId}/ideas/{ideaId}/decisions"],
+  [
+    "get",
+    "/v1/workspaces/{workspaceId}/ideas/{ideaId}/radar/watch-items",
+  ],
+  [
+    "post",
+    "/v1/workspaces/{workspaceId}/ideas/{ideaId}/radar/watch-items",
+  ],
+  [
+    "delete",
+    "/v1/workspaces/{workspaceId}/ideas/{ideaId}/radar/watch-items/{watchItemId}",
+  ],
+  ["get", "/v1/workspaces/{workspaceId}/ideas/{ideaId}/radar/alerts"],
+  [
+    "post",
+    "/v1/workspaces/{workspaceId}/ideas/{ideaId}/radar/alerts/{alertId}/read",
+  ],
+  ["get", "/v1/workspaces/{workspaceId}/notifications"],
+  ["post", "/v1/workspaces/{workspaceId}/notifications/read-all"],
+  [
+    "post",
+    "/v1/workspaces/{workspaceId}/notifications/{notificationId}/read",
+  ],
 ] as const;
 const protectedRoutes = expectedRoutes.filter(([, path]) =>
   path.startsWith("/v1/"),
@@ -164,7 +216,6 @@ describe("OpenAPI document", () => {
         "/v1/workspaces/{workspaceId}/ideas/{ideaId}/interview/brief",
         "200",
       ],
-<<<<<<< HEAD
       [
         "get",
         "/v1/workspaces/{workspaceId}/ideas/{ideaId}/competitors",
@@ -185,13 +236,13 @@ describe("OpenAPI document", () => {
       [
         "get",
         "/v1/workspaces/{workspaceId}/ideas/{ideaId}/signals/{signalId}",
-=======
+        "200",
+      ],
       ["get", "/v1/workspaces/{workspaceId}/ideas/{ideaId}/reports", "200"],
       ["post", "/v1/workspaces/{workspaceId}/ideas/{ideaId}/reports", "201"],
       [
         "get",
         "/v1/workspaces/{workspaceId}/ideas/{ideaId}/reports/{reportId}",
->>>>>>> origin/feature/krish-task-35-reports-module
         "200",
       ],
     ] as const;

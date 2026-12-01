@@ -9,6 +9,7 @@ Welcome to the Founder Intelligence (FI) documentation repository. This portal i
 - [Execution Blueprint](./00-execution-blueprint.md): End-to-end technical blueprint, services, database schemas, and AI pipeline lifecycle.
 - [Product Roadmap](./planning/roadmap.md): Multi-sprint delivery roadmap from MVP validation to enterprise features.
 - [Sprint 1 Execution Plan](./sprint-1.md): Detailed task breakdown, deliverable criteria, ownership, and ratchet policies for Sprint 1.
+- [Sprint 2 Execution Plan](./sprint-2.md): First vertical slice (interview → live research → evidence → scorecard → brief) plus Render staging deploy; task ownership, gates and dependencies.
 
 ---
 
@@ -21,6 +22,7 @@ Welcome to the Founder Intelligence (FI) documentation repository. This portal i
 - [ADR-0004: OpenAPI-Driven Contracts](./adr/0004-openapi-contracts.md): Zod contract schemas generating types and OpenAPI 3.1 specifications.
 - [ADR-0005: Workspace RBAC Enforcement](./adr/0005-rbac-and-rls.md): Role hierarchy (`owner > admin > member > viewer`) and owner promotion mechanics.
 - [ADR-0006: Row-Level Security Posture](./adr/0006-rls-posture.md): Multi-tenant defense-in-depth security model and `withWorkspace` isolation.
+- [ADR-0007: Opportunity Score Ownership](./adr/0007-score-ownership.md): Split between AI `score_proposal` insights and deterministic Node `@fi/scoring` persistence.
 
 ---
 
